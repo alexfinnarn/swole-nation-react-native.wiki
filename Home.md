@@ -22,8 +22,6 @@ Other than React Native, the main dependencies are:
 
 ## Testing
 
-### Dependencies
-
 For testing, the basic Jest library is used. `react-test-renderer` does the heavy lifting of rendering the React components and `react-native-testing-library` allows for querying the rendered components.
 
 ### Assertions
