@@ -18,7 +18,29 @@ Other than React Native, the main dependencies are:
 
 ## Container and Presentational Components
 
+This app uses the common container vs presentational component strategy. A presentational component doesn't know anything about how the rest of the app functions and is strictly concerned with the UI of the current screen. The data for a presentational component is passed down by a container component which knows how to grab the data from the Redux store.
 
+In this fashion, the presentational components can be unit tested in isolation by injecting the data needed to render the component and mocking any handlers triggered via user interaction. If the Redux store is replaced, the presentational components don't need to be refactored. Similarly, someone could work on a presentational component with the guarantee that the data signature from the container component won't change.
+
+Currently, the presentational components also know about the navigation element, but I think navigating is okay to place within the presentational components since navigation knowledge is inherently tied to the UI. Navigation should be moved to the container components in the future.
+
+In this app, the container components are suffixed with "Provider".
+
+Example:
+- **src/components/exercises/ExercisesList.js** - Presentational component
+- **src/components/exercises/ExerciseListProvider.js** - Containter component
+
+## Transformers
+
+Potentially the most interesting part of this application is the concept of transformers. Transformers are very simple in concept, however, they usually aren't included in features of exercise apps. Most apps I see include all the available workouts for you, and then if you want to make a change to a workout or part of a workout, you have to click around many places.
+
+With transformers, you would be able to chain together modifications like "+5 pounds to the main exercises" with "increase planks +30 seconds" from a free tagging section. Each transformer acts on the session in order based on a declared weight. Essentially, it is like an event emitter/subscriber system.
+
+This will allow users to add their own transformations easily and chain them together. As the concept solidifies, I hope to make it pretty intricate and adaptable over time. So, you could add AI into the mix by decreasing or increasing your exercise workload based on how well you are sleeping...sleeping data provided by another app.
+
+At this point, the concept of transformers is quite nebulous, but it fits with one of my goals of building an app that adapts to you rather than you having to manually adjust everything and read the entire app user guide.
+
+> People need to be nudged to be their healthiest, best self. Transformers aim to help with that nudge in a very democratic and organic way.
 
 ## Testing
 
@@ -41,6 +63,6 @@ You should read the Jest documentation for more details on test syntax, but the 
 
 ### Strategy
 
- 
+Each presentational component is tested in isolation thinking about what the user can interact with on the screen. The Redux store is tested in isolation passing actions into the reducer and verifying the reduced state. This leaves the "connector" container/provider components untested. 
 
-Mocks are used in these tests over stubs since the plan is to add functional, E2E tests that cover t
+I chose to do it this way since I plan to add functional, E2E tests later that will test the entire app without any testing doubles. I personally feel it is cleaner, to only test the the "system under test" rather than the collaborators. I trust that testing behavior from the unit level all the way up the the entire app is better than figuring out how to stub out coupled dependencies.
