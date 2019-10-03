@@ -1,4 +1,7 @@
-This guide will be moved into the app in the future, but for now it is hosted externally. You can always tap the question mark icon in the navbar to go to this guide. The Swole Nation logo in the navbar will guide you to the home screen.
+This guide will be moved into the app in the future, but for now it is hosted externally. 
+
+- **You can always tap the question mark icon in the navbar to go to this guide.** 
+- **The Swole Nation logo in the navbar will guide you to the home screen.**
 
 ## Starting a Workout Session
 
